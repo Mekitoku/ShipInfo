@@ -6,11 +6,11 @@ It makes the grid information on the **Info** tab of the terminal cover exactly 
 
 | | Game | With this plugin |
 |---|---|---|
-| Total and dry mass | everything docked is included | this ship only |
+| Total and dry mass | all connected ships are included, also through a station | this ship only |
 | Blocks, PCU, thrusters, triangles, ... | main grid only, without subgrids | this ship with subgrids |
 | Physical shapes | main grid only | unchanged, the limit applies to each grid |
 
-- The tooltip of the two mass rows still shows the mass with everything docked.
+- The tooltip of the two mass rows still shows the mass with all connected ships. Stations are not part of it, because the game has no mass for them.
 - The values are refreshed once per second while the terminal is open.
 - The game shows a mass of 0 for stations. This is unchanged, the tooltip explains it.
 - Client side only, nothing is changed on the blocks or the server.

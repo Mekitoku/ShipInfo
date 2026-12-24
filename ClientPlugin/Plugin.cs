@@ -151,7 +151,8 @@ namespace ShipInfo
                 AddCounts(part);
 
             // Same calculation as the game, which uses GridLinkTypeEnum.Physical and
-            // therefore includes everything docked by connectors and landing gears.
+            // therefore includes all ships connected by connectors and landing gears,
+            // also through a station. The station itself is skipped, static grids have no mass.
             grid.GetCurrentMass(out float dry, out float full, GridLinkTypeEnum.Mechanical);
             _values[(int)Row.MassFull] = (long)Math.Round(full);
             _values[(int)Row.MassDry] = (long)Math.Round(dry);
@@ -269,12 +270,12 @@ namespace ShipInfo
             if (MySandboxGame.Config?.Language == MyLanguagesEnum.German)
             {
                 return "Nur dieses Schiff, mit Rotoren, Kolben und Scharnieren.\n" +
-                       "Mit allem, was angedockt ist:\n" +
+                       "Mit allen verbundenen Schiffen, ohne Stationen:\n" +
                        "Gesamtmasse: " + fullAll + "\nTrockenmasse: " + dryAll;
             }
 
             return "This ship only, including rotors, pistons and hinges.\n" +
-                   "With everything docked to it:\n" +
+                   "With all connected ships, without stations:\n" +
                    "Total mass: " + fullAll + "\nDry mass: " + dryAll;
         }
 

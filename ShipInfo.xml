@@ -10,9 +10,9 @@
   <Tooltip>Shows the mass and block counts of the current ship only on the Info tab, without docked ships.</Tooltip>
   <Description>Makes the grid information on the Info tab of the terminal cover exactly the current ship: the grid and its subgrids on rotors, hinges and pistons, but nothing docked by a connector or landing gear.
 
-- Total and dry mass no longer include docked ships and stations
+- Total and dry mass no longer include other connected ships
 - Blocks, PCU, thrusters and the other counts include the subgrids
-- The tooltip of the two mass rows still shows the mass with everything docked
+- The tooltip of the two mass rows still shows the mass with all connected ships, without stations
 - The values are refreshed once per second while the terminal is open
 - Client side only, nothing is changed on the blocks or the server</Description>
 
