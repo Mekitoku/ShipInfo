@@ -164,8 +164,17 @@ namespace ShipInfo
                     label.Text = text;
             }
 
-            grid.GetCurrentMass(out float dryAll, out float fullAll, GridLinkTypeEnum.Physical);
-            string toolTip = GetToolTip(Format((long)Math.Round(fullAll)), Format((long)Math.Round(dryAll)));
+            string toolTip;
+            if (grid.IsStatic)
+            {
+                toolTip = GetStationToolTip();
+            }
+            else
+            {
+                grid.GetCurrentMass(out float dryAll, out float fullAll, GridLinkTypeEnum.Physical);
+                toolTip = GetToolTip(Format((long)Math.Round(fullAll)), Format((long)Math.Round(dryAll)));
+            }
+
             if (toolTip != _lastToolTip)
             {
                 _lastToolTip = toolTip;
@@ -245,6 +254,14 @@ namespace ShipInfo
         private static string Format(long value)
         {
             return value.ToString("N0", CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>The game always returns a mass of 0 for a static grid.</summary>
+        private static string GetStationToolTip()
+        {
+            return MySandboxGame.Config?.Language == MyLanguagesEnum.German
+                ? "Station: Das Spiel berechnet für feststehende\nKonstruktionen keine Masse."
+                : "Station: the game does not calculate a mass\nfor static grids.";
         }
 
         private static string GetToolTip(string fullAll, string dryAll)

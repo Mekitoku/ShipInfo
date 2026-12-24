@@ -12,7 +12,7 @@ It makes the grid information on the **Info** tab of the terminal cover exactly 
 
 - The tooltip of the two mass rows still shows the mass with everything docked.
 - The values are refreshed once per second while the terminal is open.
-- The game shows a mass of 0 for stations. This is unchanged.
+- The game shows a mass of 0 for stations. This is unchanged, the tooltip explains it.
 - Client side only, nothing is changed on the blocks or the server.
 
 ## How it works
